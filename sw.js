@@ -1,5 +1,5 @@
-// Service Worker for الخزنة (Vault Finance App)
-const CACHE_NAME = 'vault-app-v2';
+// Service Worker for Work Hours Tracker
+const CACHE_NAME = 'work-tracker-app-v1';
 const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.json',
@@ -35,5 +35,7 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => caches.match(event.request))
+  );
+});      .catch(() => caches.match(event.request))
   );
 });
