@@ -1,5 +1,5 @@
 // Service Worker for Work Hours Tracker
-const CACHE_NAME = 'work-tracker-app-v1';
+const CACHE_NAME = 'work-tracker-app-v2';
 const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.json',
@@ -35,6 +35,8 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => caches.match(event.request))
+  );
+});      .catch(() => caches.match(event.request))
   );
 });      .catch(() => caches.match(event.request))
   );
