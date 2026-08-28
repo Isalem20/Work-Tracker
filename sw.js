@@ -1,7 +1,7 @@
 // Work Tracker — Service Worker
 // Bump CACHE_VERSION any time index.html (or any cached asset) changes,
 // so returning users automatically get the new version instead of a stale cached copy.
-const CACHE_VERSION = 'v2026-08-26-2';
+const CACHE_VERSION = 'v2026-08-28-3';
 const CACHE_NAME = `work-tracker-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -35,6 +35,29 @@ self.addEventListener('activate', (event) => {
 });
 
 // ── FETCH: stale-while-revalidate ───────────────────────────────
+// Serve instantly from cache when available (fast + fully offline-capable),
+// while quietly re-fetching from the network in the background to refresh
+// the cache for next time. If there's no cache yet and the network fails
+// (fully offline first load), the request simply fails as expected.
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
+});// ── FETCH: stale-while-revalidate ───────────────────────────────
 // Serve instantly from cache when available (fast + fully offline-capable),
 // while quietly re-fetching from the network in the background to refresh
 // the cache for next time. If there's no cache yet and the network fails
