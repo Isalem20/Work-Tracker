@@ -1,6 +1,6 @@
 // Work Tracker service worker.
 // IMPORTANT: bump CACHE_VERSION every time you upload a new index.html, so phones pick it up.
-const CACHE_VERSION = 'v6-1';
+const CACHE_VERSION = 'v2026-11-29-4';
 const CACHE_NAME = 'work-tracker-' + CACHE_VERSION;
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
