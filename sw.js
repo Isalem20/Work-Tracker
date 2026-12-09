@@ -1,6 +1,6 @@
 // Work Tracker service worker.
 // IMPORTANT: change CACHE_VERSION every time you upload a new index.html.
-const CACHE_VERSION = 'v2026-12-04-1';
+const CACHE_VERSION = 'v2026-12-08-1';
 const CACHE_NAME = 'work-tracker-' + CACHE_VERSION;
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const NAV_TIMEOUT_MS = 4000;   // on a weak connection fall back to the saved copy after 4s
